@@ -1,0 +1,467 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dheepoorva Estates | Sakleshpur</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, serif;
+            background: #f7f4eb;
+            color: #263b2e;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #193528;
+            color: #f7f1df;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .logo {
+            font-size: 23px;
+            letter-spacing: 3px;
+        }
+
+        nav a {
+            color: #f7f1df;
+            text-decoration: none;
+            margin-left: 22px;
+            font-size: 14px;
+            font-weight:600
+        }
+nav a:hover {
+    color: #c5a15a;
+}
+        .hero {
+            min-height: 75vh;
+            padding: 90px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #e6dfcc, #f7f4eb);
+        }
+
+        .hero h2 {
+            color: #a18143;
+            font-size: 15px;
+            letter-spacing: 3px;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+    color: #193528;
+    letter-spacing: 2px;
+    font-size: clamp(42px, 7vw, 76px);
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+        .hero p {
+    max-width: 680px;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    letter-spacing: 3px;
+    line-height: 1.9;
+    color: #a18143;
+}
+        .hero .hero-kicker {
+    color: #c5a15a;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    line-height: 1.5;
+    margin: 0 auto 18px;
+    text-align: center;
+}
+.hero-button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 14px 28px;
+    background: #c5a15a;
+    color: #193528;
+    text-decoration: none;
+    font-weight: bold;
+    letter-spacing: 1px;
+    border: 1px solid #c5a15a;
+}
+.hero-button:hover {
+    background: transparent;
+    color: #c5a15a;
+}
+        .button {
+            display: inline-block;
+            margin-top: 32px;
+            padding: 15px 32px;
+            background: #193528;
+            color: white;
+            text-decoration: none;
+            border: 1px solid #a18143;
+        }
+
+        section {
+            padding: 75px 10%;
+            text-align: center;
+        }
+        #heritage {
+    background: #f7f4eb;
+}
+
+        section h2 {
+            font-size: 34px;
+            margin-bottom: 22px;
+            color: #193528;
+        }
+#heritage h2:first-child {
+    display: inline-block;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #a18143;
+}
+        section p {
+            max-width: 760px;
+            margin: auto;
+            line-height: 1.9;
+            font-size: 17px;
+        }
+
+        .products {
+            background: #eee9dc;
+            .production {
+    margin: 35px auto;
+    padding: 25px;
+    max-width: 600px;
+    background: #f7f4eb;
+    border: 1px solid #a18143;
+}
+
+.production h3 {
+    color: #193528;
+    margin-bottom: 18px;
+    font-size: 22px;
+}
+
+.production p {
+    margin: 8px auto;
+    font-size: 16px;
+}
+        }
+
+        .product-list {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin-top: 35px;
+        }
+
+        .product {
+    background: #f7f4eb;
+    padding: 30px;
+    width: 250px;
+    border: 1px solid #d8c69d;
+    border-bottom: 3px solid #a18143;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+        .product h3 {
+            margin-bottom: 15px;
+            color: #193528;
+        }
+
+       form label {
+    display: block;
+    margin-top: 18px;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #193528;
+}
+
+form input,
+form select,
+form textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #c8bea8;
+    background: #fffdf7;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    color: #263b2e;
+}
+
+form button {
+    margin-top: 25px;
+    padding: 15px 30px;
+    background: #193528;
+    color: white;
+    border: 1px solid #a18143;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    cursor: pointer;
+}
+        footer {
+            background: #193528;
+            color: #f7f1df;
+            text-align: center;
+            padding: 28px;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 650px) {
+            header {
+                flex-direction: column;
+            }
+
+            nav {
+                text-align: center;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">DHEEPOORVA ESTATES</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#heritage">Our Heritage</a>
+            <a href="#produce">Our Produce</a>
+            <a href="#cultivation">Cultivation & Processing</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="hero" id="home">
+        <h2>Rooted in Heritage. Governed by Intellect. Surrendered to Reality.</h2>
+<p class="hero-kicker">ESTABLISHED IN THE 1950s · BALUPET, SAKLESHPUR</p>
+            <h1>Dheepoorva Estates</h1>
+
+            <p>
+                A family-owned agricultural estate in Balupet,
+                Sakleshpur, Karnataka, carrying forward generations
+                of plantation heritage.
+            </p>
+            <a href="#produce" class="hero-button">Explore Our Produce</a>
+
+            <a href="#produce" class="button">Discover Our Estate</a>
+        </div>
+
+        <section id="heritage">
+            <h2>A Legacy Since the 1950s</h2>
+
+            <p>
+    Established in the 1950s by our great-grandparents,
+    Dheepoorva Estates is a family-owned agricultural plantation
+    in Balupet, Sakleshpur. Across generations, our family has
+    cultivated coffee, areca nut and black pepper, preserving
+    traditional agricultural knowledge while continuing to
+    develop our estate for the future.
+</p>
+<h3 style="margin-top: 35px; margin-bottom: 18px; color: #193528; font-size: 25px;">
+    Led by Vision. Sustained by Generations.
+</h3>
+
+<p>
+    Today, Dheepoorva Estates is owned and led by Reethu BN.
+    Living with quadriplegia following a C4–C6 spinal cord injury,
+    she continues to guide the estate with determination and vision.
+    She oversees its decisions, directs its managers and leads
+    the agricultural operations through a dedicated workforce.
+</p>
+
+<p style="margin-top: 20px;">
+    The next generation works alongside her, carrying forward
+    her vision while building upon the agricultural legacy
+    established by generations before us.
+</p>
+        </section>
+
+        <section class="products" id="produce">
+            <h2>Our Produce</h2>
+
+            <p>
+                Three agricultural products, cultivated with care
+                and shaped by the traditions of our estate.
+                <div class="production">
+    <h3>Our Annual Production</h3>
+    <p>Parchment Coffee: 12.5 tonnes</p>
+    <p>Fresh Areca Drupes: 15 tonnes</p>
+    <p>Dried Black Pepper: 2 tonnes</p>
+</div>
+<p style="margin: 25px auto; font-style: italic;">
+    Harvest season: December–February.
+    Produce availability varies by crop and harvesting schedule.
+    Traders are welcome to contact us for current-season availability.
+</p>
+            </p>
+
+            <div class="product-list">
+                <div class="product">
+                    <h3>Parchment Coffee</h3>
+                    <p>Wet-processed coffee, prepared at our own estate pulping unit.
+                        <p><strong>Annual production: 12.5 tonnes</strong></p>
+                    </p>
+                </div>
+
+                <div class="product">
+                    <h3>Areca Nut</h3>
+                    <p>Fresh areca drupes cultivated across our plantation.</p>
+                    <p><strong>Annual production: 15 tonnes</strong></p>
+                </div>
+
+                <div class="product">
+                    <h3>Black Pepper</h3>
+                    <p>Dried black pepper grown alongside our coffee cultivation.</p>
+                    <p><strong>Annual production: 2 tonnes</strong></p>
+                </div>
+            </div>
+        </section>
+<section id="cultivation">
+    <h2>Cultivation & Processing</h2>
+
+    <p>
+        At Dheepoorva Estates, our agricultural practices combine
+        generations of plantation knowledge with careful crop
+        management and on-estate processing.
+    </p>
+
+    <h3 style="margin-top: 35px; color: #193528;">Coffee Cultivation & Wet Processing</h3>
+    <p>
+        Coffee is our primary crop. We follow wet processing at
+        our own family-operated pulping unit, followed by drying
+        on our estate drying yard. The resulting parchment coffee
+        is prepared for sale to traders.
+    </p>
+
+    <h3 style="margin-top: 30px; color: #193528;">Areca Nut Cultivation</h3>
+    <p>
+        Areca nut is cultivated as a secondary crop across our
+        plantation, with fresh drupes harvested according to
+        the seasonal crop cycle.
+    </p>
+
+    <h3 style="margin-top: 30px; color: #193528;">Black Pepper Cultivation</h3>
+    <p>
+        Black pepper grows alongside our coffee cultivation,
+        with approximately 1,000 pepper vines across the estate.
+        The harvested pepper is dried before sale.
+    </p>
+
+    <h3 style="margin-top: 30px; color: #193528;">Crop Management</h3>
+    <p>
+        We use preventive and organic-oriented crop management
+        practices to support plantation health and responsible
+        cultivation.
+    </p>
+</section>
+       <section id="contact">
+            <h2>Connect With Our Estate</h2>
+
+            <p>
+                For trade enquiries, current-season availability
+                and estate visits, get in touch with us.
+            </p>
+
+            <p style="margin-top: 20px;">
+                Email:
+                <a href="mailto:dheepoorva.enquires@gmail.com">
+                    dheepoorva.enquires@gmail.com
+                </a>
+            </p>
+            <h3 style="margin-top: 40px; color: #193528; font-size: 25px;">
+    Trade Enquiry
+</h3>
+
+<p style="margin-top: 12px;">
+    Interested in our produce? Share your requirements with us.
+    Our team will get in touch with you.
+</p>
+
+<form action="https://formsubmit.co/dheepoorva.enquires@gmail.com" method="POST" style="max-width: 600px; margin: 30px auto; text-align: left;">
+
+    <input type="hidden" name="_subject" value="New Dheepoorva Estates Trade Enquiry">
+
+    <label>Your Name</label>
+    <input type="text" name="name" placeholder="Enter your full name" required>
+
+    <label>Business Name</label>
+    <input type="text" name="business" placeholder="Enter your business name">
+
+    <label>Contact Number</label>
+    <input type="tel" name="phone" placeholder="Enter your phone number" required>
+
+    <label>Email Address</label>
+    <input type="email" name="email" placeholder="Enter your email address" required>
+
+    <label>Product Interested In</label>
+    <select name="product" required>
+        <option value="">Select a product</option>
+        <option>Parchment Coffee</option>
+        <option>Fresh Areca Drupes</option>
+        <option>Dried Black Pepper</option>
+    </select>
+
+    <label>Required Quantity</label>
+    <input type="text" name="quantity" placeholder="Enter required quantity">
+
+    <label>Would you like to visit the estate?</label>
+    <select name="estate_visit">
+        <option>No</option>
+        <option>Yes</option>
+    </select>
+
+    <label>Additional Message</label>
+    <textarea name="message" rows="5" placeholder="Tell us about your requirements"></textarea>
+
+    <button type="submit">Submit Enquiry</button>
+
+        </section>
+    </main>
+
+    <footer>
+    <strong>DHEEPOORVA ESTATES</strong>
+    <br>
+    Family-owned plantation · Established in the 1950s
+    <br>
+    Balupet, Sakleshpur, Karnataka, India
+    <br>
+    Owned and led by Reethu BN
+    <br>
+    Enquiries:
+    <a href="mailto:dheepoorva.enquires@gmail.com"
+       style="color: #c5a15a; text-decoration: none;">
+        dheepoorva.enquires@gmail.com
+    </a>
+    <br><br>
+    © 2026 Dheepoorva Estates. All Rights Reserved.
+</footer>
+
+</body>
+</html>
