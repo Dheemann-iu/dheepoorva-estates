@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dheepoorva Estates | Sakleshpur</title>
 
-    <style>
+<style>
         * {
             margin: 0;
             padding: 0;
@@ -113,13 +113,25 @@ nav a:hover {
             text-decoration: none;
             border: 1px solid #a18143;
         }
+button[type="submit"] {
+    transition: all 0.3s ease;
+}
 
+button[type="submit"]:hover {
+    background: #a18143;
+    color: #193528;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(25, 53, 40, 0.15);
+}
         section {
             padding: 75px 10%;
             text-align: center;
         }
         #heritage {
     background: #f7f4eb;
+}
+#contact {
+    background: #eee9dc;
 }
 
         section h2 {
@@ -222,7 +234,7 @@ form button {
             background: #193528;
             color: #f7f1df;
             text-align: center;
-            padding: 28px;
+            padding: 28px 28px 110px;
             line-height: 1.8;
         }
 
@@ -240,7 +252,466 @@ form button {
                 margin: 8px;
             }
         }
-    </style>
+    /* PREMIUM ESTATE LOADING SCREEN */
+#estate-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: #193528;
+    color: #f7f4eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.loader-content {
+    width: 280px;
+    text-align: center;
+}
+
+.loader-name {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    letter-spacing: 6px;
+    font-weight: 500;
+    margin-bottom: 22px;
+}
+.loader-tagline {
+    font-family: Georgia, serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #c5a15a;
+    margin-top: 0;
+    margin-bottom: 48px;
+}
+
+.loader-number {
+    font-family: Georgia, serif;
+    font-size: 76px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.loader-track {
+    width: 100%;
+    height: 1px;
+    background: rgba(247, 244, 235, 0.25);
+}
+
+#loader-progress {
+    width: 0%;
+    height: 1px;
+    background: #c5a15a;
+    transition: width 0.08s linear;
+}
+
+.loader-caption {
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-top: 25px;
+    color: #c5a15a;
+}
+
+#estate-loader.loader-hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+    /* FIXED CONTACT BAR */
+.fixed-contact-bar {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #193528;
+    border: 1px solid #a18143;
+    border-radius: 4px;
+    padding: 8px 12px;
+
+    width: max-content;
+    max-width: calc(100% - 24px);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
+}
+
+.contact-option {
+    color: #f7f4eb;
+    text-decoration: none;
+    font-family: Georgia, serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    padding: 12px 22px;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.contact-option:hover {
+    color: #c5a15a;
+    transform: translateY(-3px);
+}
+
+.contact-divider {
+    width: 1px;
+    height: 25px;
+    background: #a18143;
+}
+
+/* MOBILE RESPONSIVENESS */
+@media (max-width: 600px) {
+    .fixed-contact-bar {
+        bottom: 0;
+        width: calc(100% - 24px);
+        padding: 6px 4px;
+    }
+
+    .contact-option {
+        font-size: 9px;
+        letter-spacing: 1px;
+        padding: 12px 8px;
+        flex: 1;
+        text-align: center;
+    }
+
+    .contact-divider {
+        height: 22px;
+    }
+}
+   .fixed-contact-bar.footer-mode {
+    background: #f7f4eb;
+    border-color: #a18143;
+}
+
+.fixed-contact-bar.footer-mode .contact-option {
+    color: #193528;
+}
+
+.fixed-contact-bar.footer-mode .contact-divider {
+    background: #a18143;
+}
+   .contact-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.contact-icon {
+    font-size: 20px;
+    color: #c5a15a;
+    line-height: 1;
+}
+
+.fixed-contact-bar.footer-mode .contact-icon {
+    color: #a18143;
+}
+   /* THE ESTATE ALMANAC */
+
+#estate-almanac {
+    background: #193528;
+    color: #f7f4eb;
+    padding: 100px 10%;
+    text-align: center;
+}
+
+#estate-almanac .hero-kicker {
+    color: #c5a15a;
+    letter-spacing: 4px;
+    font-size: 11px;
+    margin-bottom: 25px;
+}
+
+#estate-almanac h2 {
+    font-family: Georgia, serif;
+    font-size: 42px;
+    font-weight: normal;
+    color: #f7f4eb;
+    margin-bottom: 22px;
+}
+
+#estate-almanac p {
+    line-height: 1.9;
+}
+   /* ALMANAC MONTH SELECTOR */
+
+.almanac-months {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    max-width: 850px;
+    margin: 65px auto 55px;
+    border-top: 1px solid #a18143;
+    border-left: 1px solid #a18143;
+}
+
+.month-tab {
+    background: transparent;
+    color: #f7f4eb;
+    border: none;
+    border-right: 1px solid #a18143;
+    border-bottom: 1px solid #a18143;
+    padding: 20px 10px;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.month-tab:hover,
+.month-tab.active {
+    background: #a18143;
+    color: #193528;
+}
+
+.almanac-display {
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 35px 20px;
+}
+
+#almanac-month {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    font-weight: normal;
+    color: #f7f4eb;
+    margin: 20px 0;
+}
+
+.almanac-line {
+    width: 65px;
+    height: 1px;
+    background: #c5a15a;
+    margin: 25px auto;
+}
+
+#almanac-description {
+    color: #e4ddcc;
+    font-size: 15px;
+    line-height: 2.1;
+    white-space: pre-line;
+    text-align: left;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+@media (max-width: 600px) {
+    .almanac-months {
+        grid-template-columns: repeat(4, 1fr);
+        margin: 40px auto;
+    }
+
+    .month-tab {
+        padding: 16px 5px;
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+
+    #almanac-month {
+        font-size: 32px;
+    }
+}
+   .harvest-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: #c5a15a;
+    border-radius: 50%;
+    margin-left: 5px;
+    vertical-align: middle;
+}
+
+.month-tab.active .harvest-dot {
+    background: #193528;
+}
+   /* ESTATE EXPLORER */
+
+#estate-explorer {
+    background: #000000;
+    color: #f7f4eb;
+    padding: 100px 20px;
+    text-align: center;
+}
+
+.explorer-container {
+    max-width: 750px;
+    margin: auto;
+}
+
+.explorer-kicker {
+    color: #c5a15a;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+#estate-explorer h2 {
+    font-family: Georgia, serif;
+    font-size: 46px;
+    font-weight: normal;
+    margin-bottom: 18px;
+}
+
+.explorer-subtitle {
+    color: #c5a15a;
+    font-family: Georgia, serif;
+    font-size: 19px;
+    letter-spacing: 1px;
+}
+
+.explorer-description {
+    max-width: 570px;
+    margin: 25px auto 35px;
+    line-height: 1.9;
+    color: #e5e0d4;
+}
+
+.explorer-button {
+    background: transparent;
+    color: #f7f4eb;
+    border: 1px solid #a18143;
+    padding: 15px 34px;
+    font-family: Georgia, serif;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.explorer-button:hover {
+    background: #c5a15a;
+    color: #193528;
+    transform: translateY(-3px);
+}
+
+@media (max-width: 600px) {
+    #estate-explorer {
+        padding: 75px 20px;
+    }
+
+    #estate-explorer h2 {
+        font-size: 34px;
+    }
+}
+   /* ESTATE EXPLORER GAME SCREEN */
+
+#estate-game {
+    max-width: 700px;
+    margin: 55px auto 0;
+}
+
+#game-progress {
+    color: #c5a15a;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 30px;
+}
+
+#game-question {
+    color: #f7f4eb;
+    font-family: Georgia, serif;
+    font-size: 27px;
+    font-weight: normal;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+#game-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#game-options button,
+#game-next {
+    background: transparent;
+    color: #f7f4eb;
+    border: 1px solid #a18143;
+    padding: 15px 20px;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#game-options button:hover,
+#game-next:hover {
+    background: #c5a15a;
+    color: #000000;
+}
+
+#game-attempts {
+    color: #c5a15a;
+    margin-top: 22px;
+    font-size: 13px;
+}
+
+#game-feedback {
+    color: #f7f4eb;
+    line-height: 1.7;
+    margin-top: 15px;
+}
+
+#game-next {
+    margin-top: 20px;
+}
+   .estate-sound {
+    background: #193528;
+    color: #f7f4eb;
+    padding: 55px 20px;
+    text-align: center;
+}
+
+.sound-kicker {
+    color: #c5a15a;
+    letter-spacing: 3px;
+    font-size: 11px;
+    margin-bottom: 14px;
+}
+
+.estate-sound h2 {
+    display: block;
+    color: #f7f4eb;
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: normal;
+    margin: 12px 0;
+}
+
+.estate-sound p {
+    line-height: 1.7;
+}
+
+.sound-button {
+    margin-top: 18px;
+    padding: 13px 25px;
+    background: transparent;
+    color: #c5a15a;
+    border: 1px solid #c5a15a;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.sound-button:hover {
+    background: #c5a15a;
+    color: #193528;
+}
+.estate-sound::after {
+    content: "";
+    display: block;
+    width: 65%;
+    height: 1px;
+    background: #c5a15a;
+    margin: 35px auto 0;
+    opacity: 0.7;
+}
+   
+   </style>
 </head>
 
 <body>
@@ -381,6 +852,82 @@ form button {
         cultivation.
     </p>
 </section>
+<section id="estate-almanac">
+
+    <p class="hero-kicker">A YEAR IN THE LIFE OF THE ESTATE</p>
+
+    <h2>The Rhythm of the Estate</h2>
+
+    <p>
+        Twelve months. Three crops. One living landscape.
+        Discover the changing seasons of Dheepoorva Estates.
+    </p>
+<div class="almanac-months">
+    <button class="month-tab active" data-month="0">JAN <span class="harvest-dot"></span></button>
+    <button class="month-tab" data-month="1">FEB <span class="harvest-dot"></span></button>
+    <button class="month-tab" data-month="2">MAR <span class="harvest-dot"></span></button>
+    <button class="month-tab" data-month="3">APR</button>
+    <button class="month-tab" data-month="4">MAY</button>
+    <button class="month-tab" data-month="5">JUN <span class="harvest-dot"></span></button>
+    <button class="month-tab" data-month="6">JUL <span class="harvest-dot"></span></button>
+    <button class="month-tab" data-month="7">AUG</button>
+    <button class="month-tab" data-month="8">SEP</button>
+    <button class="month-tab" data-month="9">OCT</button>
+    <button class="month-tab" data-month="10">NOV</button>
+    <button class="month-tab" data-month="11">DEC <span class="harvest-dot"></span></button>
+</div>
+<p class="harvest-legend">
+    <span class="harvest-dot"></span>
+    INDICATIVE HARVEST PERIOD
+</p>
+<div class="almanac-display">
+    <p class="hero-kicker">THE SEASONAL RECORD</p>
+    <h3 id="almanac-month">January</h3>
+    <div class="almanac-line"></div>
+    <p id="almanac-description">
+        The coffee harvest is underway, while the pepper season begins.
+    </p>
+</div>
+</section>
+<section id="estate-explorer">
+    <div class="explorer-container">
+        <p class="explorer-kicker">A DHEEPOORVA ESTATES EXPERIENCE</p>
+
+        <h2>The Estate Explorer</h2>
+
+        <p class="explorer-subtitle">
+            Five clues. Five discoveries. One achievement.
+        </p>
+
+        <p class="explorer-description">
+            Step into the world of Dheepoorva Estates.
+            Discover its heritage, explore its produce,
+            and test how well you know about plantations and agriculture.
+        </p>
+
+        <button class="explorer-button" onclick="startEstateGame()">
+            Begin Your Journey
+        </button>
+    </div>
+<div id="estate-game" style="display: none;">
+
+    <p id="game-progress">CLUE 1 OF 5</p>
+
+    <h3 id="game-question"></h3>
+
+    <div id="game-options"></div>
+
+    <p id="game-attempts"></p>
+
+    <p id="game-feedback"></p>
+
+    <button id="game-next" style="display: none;"
+        onclick="nextEstateQuestion()">
+        Next Clue
+    </button>
+
+</div>
+</section>
        <section id="contact">
             <h2>Connect With Our Estate</h2>
 
@@ -432,10 +979,12 @@ form button {
     <input type="text" name="quantity" placeholder="Enter required quantity">
 
     <label>Would you like to visit the estate?</label>
-    <select name="estate_visit">
-        <option>No</option>
-        <option>Yes</option>
-    </select>
+<select name="estate_visit">
+    <option value="" selected disabled>Select an option</option>
+    <option>Yes</option>
+    <option>No</option>
+    <option>Not decided yet</option>
+</select>
 
     <label>Additional Message</label>
     <textarea name="message" rows="5" placeholder="Tell us about your requirements"></textarea>
@@ -443,8 +992,44 @@ form button {
     <button type="submit">Submit Enquiry</button>
 </form>
         </section>
-    </main>
+    <section id="estate-location" style="display: none; background: #f7f4eb; padding: 75px 20px; text-align: center;">
 
+    <h2 style="color: #193528; font-family: Georgia, serif; font-size: 30px; letter-spacing: 2px;">
+        VISIT DHEEPOORVA ESTATES
+    </h2>
+
+    <p style="color: #777; letter-spacing: 1px; margin-bottom: 35px;">
+        Balupet, Sakleshpur, Karnataka
+    </p>
+
+    <div style="max-width: 900px; margin: auto;">
+        <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7777.955115087694!2d75.86083664279215!3d12.909163907303064!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba524f22e83bd4f%3A0x49bdd3955c92f0!2sBandihalli%2C%20Karnataka%20573214!5e0!3m2!1sen!2sin!4v1796558054708!5m2!1sen!2sin"
+            width="100%"
+            height="450"
+            style="border: 0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin">
+        </iframe>
+    </div>
+
+</section>
+    </main>
+<section class="estate-sound">
+    <p class="sound-kicker">AN EXPERIENCE OF THE ESTATE</p>
+    <h2>A Moment at Dheepoorva</h2>
+    <p>Take a moment to experience the quiet atmosphere of the plantation.</p>
+
+    <audio id="estate-audio" preload="none">
+        <source src="estate-ambience.mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="sound-button" class="sound-button"
+        onclick="toggleEstateSound()">
+        ▶ &nbsp; Listen to the Estate
+    </button>
+</section>
     <footer>
     <strong>DHEEPOORVA ESTATES</strong>
     <br>
@@ -459,7 +1044,7 @@ form button {
        style="color: #c5a15a; text-decoration: none;">
         dheepoorva.enquires@gmail.com
     </a>
-    <br><br>
+    <br>
     © 2026 Dheepoorva Estates. All Rights Reserved.
 </footer>
 <script>
@@ -497,5 +1082,484 @@ enquiryForm.addEventListener('submit', async function(event) {
     submitButton.textContent = 'Submit Enquiry';
 });
 </script>
+<div id="estate-loader">
+    <div class="loader-content">
+        <p class="loader-name">DHEEPOORVA ESTATES</p>
+        <p class="loader-tagline">ROOTED IN TIME. REFINED BY GENERATIONS.</p>
+        <div class="loader-number"><span id="loader-count">0</span></div>
+        <div class="loader-track">
+            <div id="loader-progress"></div>
+        </div>
+        <p class="loader-caption">SAKLESHPUR · KARNATAKA</p>
+    </div>
+</div>
+<script>
+const loader = document.getElementById('estate-loader');
+const counter = document.getElementById('loader-count');
+const progress = document.getElementById('loader-progress');
+
+let number = 0;
+
+const loadingAnimation = setInterval(() => {
+    number += 2;
+
+    counter.textContent = number;
+    progress.style.width = number + '%';
+
+    if (number >= 100) {
+        clearInterval(loadingAnimation);
+
+        setTimeout(() => {
+            loader.classList.add('loader-hidden');
+        }, 250);
+    }
+}, 18);
+</script>
+<script>
+const visitChoice = document.querySelector('select[name="estate_visit"]');
+const locationSection = document.getElementById('estate-location');
+
+visitChoice.addEventListener('change', function() {
+    if (this.value === 'Yes') {
+        locationSection.style.display = 'block';
+    } else {
+        locationSection.style.display = 'none';
+    }
+});
+</script>
+<div class="fixed-contact-bar">
+<a href="tel:+919353083858" class="contact-option">
+    <span class="contact-icon">☎</span>
+    <span>CALL</span>
+</a>
+
+<span class="contact-divider"></span>
+
+<a href="https://wa.me/919353083858" class="contact-option" target="_blank">
+    <span class="contact-icon">◉</span>
+    <span>WHATSAPP</span>
+</a>
+
+<span class="contact-divider"></span>
+
+<a href="https://www.google.com/maps?q=12.9091639,75.8608366" class="contact-option" target="_blank">
+    <span class="contact-icon">⌖</span>
+    <span>DIRECTIONS</span>
+</a>
+</div>
+<script>
+const contactBar = document.querySelector('.fixed-contact-bar');
+const footer = document.querySelector('footer');
+
+const footerObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        contactBar.classList.toggle('footer-mode', entry.isIntersecting);
+    });
+}, {
+    threshold: 0
+});
+
+footerObserver.observe(footer);
+</script>
+<script>
+const almanacData = [
+    {
+        month: "January",
+        description: "ROBUSTA COFFEE — The main harvest season is underway. Ripe coffee cherries are collected and brought to the estate's processing facilities, where pulping and drying begin their important role in determining parchment quality.\n\nBLACK PEPPER — Harvesting continues across the Western Ghats. Mature pepper spikes are collected at the appropriate stage and prepared for drying.\n\nARECA — The palms continue their annual growth cycle, with attention to garden maintenance and palm health."
+    },
+    {
+        month: "February",
+        description: "ROBUSTA COFFEE — The harvest continues towards its closing stages. Flower buds also begin preparing for the next production cycle, with flowering generally occurring during February and March.\n\nBLACK PEPPER — Harvesting continues on mature vines. The collected spikes are separated and prepared for post-harvest processing.\n\nARECA — Palm maintenance and preparation for the warmer months remain important."
+    },
+    {
+        month: "March",
+        description: "ROBUSTA COFFEE — One of the most significant periods in the coffee calendar. White blossoms emerge following suitable blossom showers. Subsequent backing showers help flowers develop into young berries.\n\nBLACK PEPPER — The later part of the harvesting season may continue, particularly in the higher Western Ghats.\n\nARECA — The palms continue developing their bunches as the dry season progresses."
+    },
+    {
+        month: "April",
+        description: "ROBUSTA COFFEE — Following flowering and fruit setting, tiny green coffee berries begin their development. The success of this stage influences the coming harvest.\n\nBLACK PEPPER — The harvesting season generally draws to a close. Attention shifts towards vine health and preparation for the monsoon.\n\nARECA — The palms continue their growth, with attention to moisture and garden conditions."
+    },
+    {
+        month: "May",
+        description: "ROBUSTA COFFEE — Coffee berries continue developing on the branches. Pre-monsoon conditions play an important role in supporting the developing crop.\n\nBLACK PEPPER — The vines approach their monsoon growth period. New flowering spikes and growth may emerge depending on rainfall and local conditions.\n\nARECA — The palms continue developing their fruit bunches ahead of the monsoon."
+    },
+    {
+        month: "June",
+        description: "ROBUSTA COFFEE — The southwest monsoon brings a period of berry development. The green cherries gradually increase in size as the crop progresses.\n\nBLACK PEPPER — Monsoon growth becomes prominent. Pepper vines develop new growth and fruit-bearing shoots, while the moisture-rich conditions support berry development.\n\nARECA — The tender green nut harvesting season begins around this period in Karnataka."
+    },
+    {
+        month: "July",
+        description: "ROBUSTA COFFEE — The coffee crop continues its development through the monsoon. Plantation attention includes maintaining healthy growing conditions and managing excess water.\n\nBLACK PEPPER — Vines continue growing, with developing spikes and berries. Monsoon management and vine health are particularly important.\n\nARECA — Tender green areca harvesting continues during its seasonal window."
+    },
+    {
+        month: "August",
+        description: "ROBUSTA COFFEE — The green berries continue filling and developing. The monsoon remains an important part of the annual coffee production cycle.\n\nBLACK PEPPER — Berry development continues along the vines. The health of the vines and their growing environment remain important.\n\nARECA — Tender nut processing and harvesting may continue, depending on the local crop cycle. Garden sanitation and palm health remain priorities."
+    },
+    {
+        month: "September",
+        description: "ROBUSTA COFFEE — Coffee berries continue their development and approach the later stages of filling. The estate begins looking ahead to the coming harvest season.\n\nBLACK PEPPER — The vines progress through berry development. The monsoon and its changing intensity influence the crop's progress.\n\nARECA — The tender nut harvesting period may continue in some gardens. Seasonal garden maintenance remains important."
+    },
+    {
+        month: "October",
+        description: "ROBUSTA COFFEE — The berries move towards maturity. Their gradual development marks the transition from the monsoon growing period towards the harvest season.\n\nBLACK PEPPER — Mature berries approach their harvesting stage. The timing depends on flowering, variety and local weather conditions.\n\nARECA — The tender nut season generally approaches completion, while the palms continue their annual cycle."
+    },
+    {
+        month: "November",
+        description: "ROBUSTA COFFEE — Coffee cherries approach harvest maturity. Preparations for the new crop include readiness of the pulping unit and drying yard.\n\nBLACK PEPPER — The first harvesting preparations begin as mature spikes approach their collection stage.\n\nARECA — The tender green nut harvest is generally completed by this period. Attention shifts towards the continuing care of the palms."
+    },
+    {
+        month: "December",
+        description: "ROBUSTA COFFEE — The new harvest season begins. Ripe cherries are collected and brought for wet processing, including pulping and the preparation of parchment coffee.\n\nBLACK PEPPER — Early harvesting may begin on mature vines, with the main Western Ghats harvest season extending into the coming months.\n\nARECA — The palms enter the next stage of their annual growing cycle, with continued attention to plantation health."
+    }
+];
+
+const monthTabs = document.querySelectorAll('.month-tab');
+const almanacMonth = document.getElementById('almanac-month');
+const almanacDescription = document.getElementById('almanac-description');
+
+monthTabs.forEach(tab => {
+    tab.addEventListener('click', function() {
+        const monthIndex = Number(this.dataset.month);
+        const selectedMonth = almanacData[monthIndex];
+
+        almanacMonth.textContent = selectedMonth.month;
+        almanacDescription.textContent = selectedMonth.description;
+
+        monthTabs.forEach(button => {
+            button.classList.remove('active');
+        });
+
+        this.classList.add('active');
+    });
+});
+</script>
+<script>
+const estateQuestions = [
+    {
+        question: "Which part of the coffee plant is used to make coffee?",
+        options: ["Roots", "Beans (seeds)", "Leaves", "Flowers"],
+        answer: 1
+    },
+    {
+        question: "Which of these is commonly known as a plantation crop?",
+        options: ["Coffee", "Wheat", "Carrot", "Potato"],
+        answer: 0
+    },
+    {
+        question: "Which part of a pepper plant is harvested as the spice?",
+        options: ["Roots", "Leaves", "Berries", "Flowers"],
+        answer: 2
+    },
+    {
+        question: "What do plants mainly absorb from the soil?",
+        options: ["Plastic", "Water and minerals", "Smoke", "Salt only"],
+        answer: 1
+    },
+    {
+        question: "What is the main purpose of compost in farming?",
+        options: [
+            "To improve soil fertility",
+            "To change the weather",
+            "To stop sunlight",
+            "To remove all insects"
+        ],
+        answer: 0
+    }
+];
+
+let currentQuestion = 0;
+let attempts = 0;
+let estateScore = 0;
+
+function startEstateGame() {
+    currentQuestion = 0;
+    attempts = 0;
+    estateScore = 0;
+
+    document.querySelector('.explorer-container').style.display = 'none';
+    document.getElementById('estate-game').style.display = 'block';
+
+    showEstateQuestion();
+}
+
+function showEstateQuestion() {
+    const question = estateQuestions[currentQuestion];
+
+    attempts = 0;
+
+    document.getElementById('game-progress').textContent =
+        `CLUE ${currentQuestion + 1} OF 5`;
+
+    document.getElementById('game-question').textContent =
+        question.question;
+
+    document.getElementById('game-attempts').textContent =
+        'You have 2 attempts.';
+
+    document.getElementById('game-feedback').textContent = '';
+
+    document.getElementById('game-next').style.display = 'none';
+
+    const optionsContainer = document.getElementById('game-options');
+    optionsContainer.innerHTML = '';
+
+    question.options.forEach((option, index) => {
+        const button = document.createElement('button');
+
+        button.textContent = option;
+
+        button.onclick = function() {
+            checkEstateAnswer(index);
+        };
+
+        optionsContainer.appendChild(button);
+    });
+}
+
+function checkEstateAnswer(selected) {
+    const question = estateQuestions[currentQuestion];
+
+    const buttons = document.querySelectorAll('#game-options button');
+
+    buttons.forEach(button => button.disabled = true);
+
+    if (selected === question.answer) {
+        estateScore++;
+        document.getElementById('game-feedback').textContent =
+            'Correct! Well done.';
+
+        document.getElementById('game-attempts').textContent =
+            'You earned 1 point.';
+
+        document.getElementById('game-next').style.display = 'inline-block';
+
+    } else {
+        attempts++;
+
+        if (attempts < 2) {
+            document.getElementById('game-feedback').textContent =
+                'Not quite! You have one more attempt.';
+
+            document.getElementById('game-attempts').textContent =
+                '1 attempt remaining.';
+
+            buttons.forEach(button => button.disabled = false);
+        } else {
+            document.getElementById('game-feedback').textContent =
+                'The correct answer was: ' + question.options[question.answer];
+
+            document.getElementById('game-attempts').textContent =
+                'No points this time. Let’s move ahead.';
+
+            document.getElementById('game-next').style.display = 'inline-block';
+        }
+    }
+}
+
+function nextEstateQuestion() {
+    currentQuestion++;
+
+    if (currentQuestion < estateQuestions.length) {
+        showEstateQuestion();
+    } else {
+        finishEstateGame();
+    }
+}
+
+function finishEstateGame() {
+    const achievement =
+        estateScore === 5 ? 'Estate Trailblazer' :
+        estateScore >= 3 ? 'Plantation Pathfinder' :
+        'Estate Observer';
+
+    document.getElementById('estate-game').innerHTML = `
+        <p class="explorer-kicker">YOUR JOURNEY IS COMPLETE</p>
+
+        <h2>Congratulations!</h2>
+
+        <p class="explorer-subtitle">
+            You scored ${estateScore} out of 5.
+        </p>
+
+        <h3 style="color:#c5a15a; font-family:Georgia,serif;">
+            ${achievement}
+        </h3>
+
+        <p class="explorer-description">
+            Thank you for exploring Dheepoorva Estates.
+            Enter your name to receive your certificate of achievement.
+        </p>
+
+        <input
+            type="text"
+            id="visitor-name"
+            placeholder="Enter your name"
+            maxlength="50"
+            style="padding:14px; width:80%; max-width:350px;
+            background:#f7f4eb; border:1px solid #a18143;
+            color:#193528; font-size:15px;"
+        >
+
+        <br><br>
+
+        <button class="explorer-button"
+            onclick="generateEstateCertificate()">
+            Generate My Certificate
+        </button>
+
+        <p id="certificate-feedback"></p>
+    `;
+}
+
+function generateEstateCertificate() {
+    const visitorName = document.getElementById('visitor-name').value.trim();
+
+    if (!visitorName) {
+        document.getElementById('certificate-feedback').textContent =
+            'Please enter your name first.';
+        return;
+    }
+
+    if (!window.jspdf) {
+        document.getElementById('certificate-feedback').textContent =
+            'Certificate generator is unavailable. Please refresh and try again.';
+        return;
+    }
+
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF('landscape', 'mm', 'a4');
+const certificateId = 'DHEE-' + Date.now().toString().slice(-8);
+const issueDate = new Date().toLocaleDateString('en-IN', {
+    day: '2-digit',
+    month: 'long',
+    year: 'numeric'
+});
+    const achievement =
+        estateScore === 5 ? 'ESTATE TRAILBLAZER' :
+        estateScore >= 3 ? 'PLANTATION PATHFINDER' :
+        'ESTATE OBSERVER';
+
+    // Background
+    pdf.setFillColor(247, 244, 235);
+    pdf.rect(0, 0, 297, 210, 'F');
+
+    // Outer and inner borders
+    pdf.setDrawColor(161, 129, 67);
+    pdf.setLineWidth(1.4);
+    pdf.rect(8, 8, 281, 194);
+
+    pdf.setLineWidth(0.4);
+    pdf.rect(12, 12, 273, 186);
+
+    // Decorative corner details
+    pdf.setLineWidth(0.8);
+    pdf.line(18, 25, 35, 25);
+    pdf.line(18, 25, 18, 42);
+    pdf.line(279, 25, 262, 25);
+    pdf.line(279, 25, 279, 42);
+    pdf.line(18, 185, 35, 185);
+    pdf.line(18, 185, 18, 168);
+    pdf.line(279, 185, 262, 185);
+    pdf.line(279, 185, 279, 168);
+
+    // Estate identity
+    pdf.setTextColor(25, 53, 40);
+    pdf.setFont('times', 'bold');
+    pdf.setFontSize(19);
+    pdf.text('DHEEPOORVA ESTATES', 148.5, 39, { align: 'center' });
+
+    pdf.setDrawColor(161, 129, 67);
+    pdf.setLineWidth(0.5);
+    pdf.line(108, 46, 189, 46);
+
+    pdf.setFont('times', 'normal');
+    pdf.setFontSize(10);
+    pdf.setCharSpace(2);
+    pdf.text('SAKLESHPUR  |  KARNATAKA', 148.5, 54, { align: 'center' });
+    pdf.setCharSpace(0);
+
+    // Main heading
+    pdf.setFont('times', 'normal');
+    pdf.setFontSize(27);
+    pdf.text('Certificate of Achievement', 148.5, 77, { align: 'center' });
+
+    pdf.setTextColor(110, 105, 88);
+    pdf.setFontSize(13);
+    pdf.text('This certificate is proudly presented to', 148.5, 94, { align: 'center' });
+
+    // Recipient name
+    pdf.setTextColor(25, 53, 40);
+    pdf.setFont('times', 'bold');
+    pdf.setFontSize(31);
+
+    const safeName = pdf.splitTextToSize(visitorName, 220);
+    pdf.text(safeName, 148.5, 114, { align: 'center' });
+
+    pdf.setDrawColor(161, 129, 67);
+    pdf.line(83, 125, 214, 125);
+
+    // Achievement details
+    pdf.setFont('times', 'normal');
+    pdf.setFontSize(13);
+    pdf.setTextColor(70, 70, 60);
+    pdf.text('For completing the Estate Explorer Challenge', 148.5, 140, { align: 'center' });
+
+    pdf.setFont('times', 'bold');
+    pdf.setFontSize(18);
+    pdf.setTextColor(161, 129, 67);
+    pdf.text(achievement, 148.5, 155, { align: 'center' });
+
+    pdf.setFont('times', 'normal');
+    pdf.setFontSize(12);
+    pdf.setTextColor(25, 53, 40);
+    pdf.setFont('times', 'normal');
+pdf.setFontSize(9);
+pdf.setTextColor(110, 105, 88);
+pdf.text(
+    'CERTIFICATE ID: ' + certificateId + '  |  ISSUED: ' + issueDate,
+    148.5, 181, { align: 'center' }
+);
+    pdf.text('FINAL SCORE', 148.5, 169, { align: 'center' });
+
+    pdf.setFont('times', 'bold');
+    pdf.setFontSize(17);
+    pdf.text(estateScore + ' / 5', 148.5, 178, { align: 'center' });
+
+    // Closing detail
+    pdf.setFont('times', 'italic');
+    pdf.setFontSize(10);
+    pdf.setTextColor(110, 105, 88);
+    pdf.text('A celebration of curiosity, knowledge and discovery.', 148.5, 192, { align: 'center' });
+
+    pdf.save('Dheepoorva-Estates-Certificate.pdf');
+}
+let estateSoundTimer;
+
+function toggleEstateSound() {
+    const audio = document.getElementById('estate-audio');
+    const button = document.getElementById('sound-button');
+
+    if (audio.paused) {
+        clearTimeout(estateSoundTimer);
+
+        audio.currentTime = 0;
+        audio.play();
+
+        button.textContent = 'Ⅱ  Pause the Sound';
+
+        estateSoundTimer = setTimeout(() => {
+            audio.pause();
+            audio.currentTime = 0;
+            button.textContent = '▶  Listen to the Estate';
+        }, 30000);
+
+    } else {
+        audio.pause();
+        clearTimeout(estateSoundTimer);
+        button.textContent = '▶  Listen to the Estate';
+    }
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </body>
 </html>
