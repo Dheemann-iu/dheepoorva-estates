@@ -155,8 +155,6 @@ button[type="submit"]:hover {
         }
         #heritage {
     background: #f7f4eb;
-        border-top: 1px solid rgba(161, 129, 67, 0.35);
-    border-bottom: 1px solid rgba(161, 129, 67, 0.35);
 }
 #contact {
     background: #eee9dc;
@@ -738,97 +736,7 @@ form button {
     margin: 35px auto 0;
     opacity: 0.7;
 }
-  html {
-    scroll-behavior: smooth;
-} 
-   /* Dheepoorva Estate Gallery */
-
-#estate-gallery {
-    background: #193528;
-    padding: 85px 5%;
-    text-align: center;
-    overflow: visible;
-}
-
-#estate-gallery h2 {
-    color: #c5a15a;
-    font-family: Georgia, serif;
-    font-size: 30px;
-    font-weight: normal;
-    letter-spacing: 2px;
-    margin-bottom: 45px;
-}
-
-.gallery-container {
-    max-width: 1050px;
-    height: auto;
-    min-height: 0;
-    margin: auto;
-    overflow: visible;
-    border: 1px solid rgba(197, 161, 90, 0.45);
-    background: #10251c;
-}
-
-.gallery-container::-webkit-scrollbar {
-    display: none;
-}
-
-.gallery-track {
-    display: block;
-    position: relative;
-}
-
-.gallery-track img {
-    width: 100%;
-    height: 75vh;
-    min-height: 400px;
-    object-fit: contain;
-    display: block;
-    padding: 25px;
-    position: sticky;
-    top: 12vh;
-    background: #10251c;
-    transition: transform 0.8s ease;
-}
-
-.gallery-track img:hover {
-    transform: scale(1.015);
-}
-
-@media (max-width: 600px) {
-    #estate-gallery {
-        padding: 65px 5%;
-    }
-
-    #estate-gallery h2 {
-        font-size: 23px;
-    }
-
-    .gallery-container,
-    .gallery-track img {
-        height: 55vh;
-        min-height: 300px;
-    }
-
-    .gallery-track img {
-        padding: 10px;
-    }
-}
-   /* Cinematic gallery entrance */
-@keyframes galleryReveal {
-    from {
-        transform: scale(0.97);
-        opacity: 0.75;
-    }
-    to {
-        transform: scale(1);
-        opacity: 1;
-    }
-}
-
-.gallery-track img {
-    animation: galleryReveal 1.2s ease both;
-}
+   
    </style>
 </head>
 
@@ -1045,24 +953,6 @@ form button {
     </button>
 
 </div>
-</section>
-<section id="estate-gallery">
-
-    <h2>A Glimpse of Our Estate</h2>
-
-    <div class="gallery-container">
-        <div class="gallery-track">
-            <img src="estate-photos/estate-01.jpg" alt="Dheepoorva Estates photograph">
-            <img src="estate-photos/estate-02.jpg" alt="Dheepoorva Estates photograph">
-            <img src="estate-photos/estate-03.jpg" alt="Dheepoorva Estates photograph">
-            <img src="estate-photos/estate-04.jpg" alt="Dheepoorva Estates photograph">
-            <img src="estate-photos/estate-05.jpg" alt="Dheepoorva Estates photograph">
-            <img src="estate-photos/estate-06.jpg" alt="Dheepoorva Estates photograph">
-            <img src="estate-photos/estate-07.jpg" alt="Dheepoorva Estates photograph">
-            <img src="estate-photos/estate-08.jpg" alt="Dheepoorva Estates photograph">
-        </div>
-    </div>
-
 </section>
        <section id="contact">
             <h2>Connect With Our Estate</h2>
